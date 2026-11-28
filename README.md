@@ -294,3 +294,5 @@ Then open your browser at:
 ## 13. License & Academic Attribution
 Developed as an academic Precision Agriculture & Decision Support System (Agro-DSS).  
 Compliant with ICAR & IMD Meghdoot agro-meteorological advisory principles.
+#   A g r i B o t  
+ 
