@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Shivam Farmer",
+    "email": "shivam@farm.test",
+    "phone": "+91 99999 88888",
+    "message": "Inquiry regarding wheat sowing advisory and crop recommendation.",
+    "submitted_at": "2026-11-26T02:26:25.383473"
+  },
+  {
+    "name": "Bhoopendra Singh",
+    "email": "bhoopendra@example.com",
+    "phone": "+91 98765 43210",
+    "message": "Testing AgriBot contact form from automated test suite.",
+    "submitted_at": "2026-11-26T02:25:30.372554"
+  },
+  {
+    "name": "Bhoopendra Singh",
+    "email": "bhoopendra@example.com",
+    "phone": "+91 98765 43210",
+    "message": "Testing AgriBot contact form from automated test suite.",
+    "submitted_at": "2026-11-26T02:25:30.362752"
+  }
+]

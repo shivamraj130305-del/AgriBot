@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriBot - AI Precision Farming</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="navbar">
+      <a href="index.html" class="logo-container"><img src="logoo.png" alt="AgriBot" class="logo-img"></a>
+
+      <div class="hamburger" id="hamburger-btn">
+        <span></span><span></span><span></span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="agribot.html">AgriBot</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button id="theme-toggle">🌙</button>
+        <div class="nav-buttons">
+          <a href="login.html" class="signin">Log In</a>
+          <a href="signup.html" class="signup">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="hero">
+      <h2>Harnessing the Power of AI for Precision Agriculture</h2>
+      <p>
+        In today's rapidly changing world, staying ahead of unpredictable weather patterns and pest
+        outbreaks is critical for farmers, researchers, and decision-makers. Our cutting-edge AI
+        platform combines advanced machine learning with real-time data to deliver accurate and
+        actionable insights.
+      </p>
+      <div class="buttons">
+        <a href="signup.html" class="join">Join Now</a>
+        <a href="about.html"  class="learn">Learn More</a>
+        <a href="agribot.html" class="try-agribot">🤖 Try AgriBot</a>
+      </div>
+    </div>
+    <div class="img">
+      <img src="farm.jpg" alt="Farm field at sunset" />
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <h2>AgriBot Precision Agriculture Modules</h2>
+    <p class="subtitle" style="color:var(--text-muted);margin-bottom:30px;">IMD/ICAR Agro-DSS Compliant Decision Support System</p>
+    <div class="feature-box">
+      <div class="card">
+        <div class="card-icon">🌦️</div>
+        <h3>Weather Monitoring</h3>
+        <p>Real-time meteorological metrics, 5-day forecasts, dew point, and rainfall probability.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚠️</div>
+        <h3>Weather Alerts</h3>
+        <p>Automated warnings for heavy rainfall, heatwaves, frost, and high-wind lodging risks.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌱</div>
+        <h3>Sowing Advisor</h3>
+        <p>Evaluates soil temperature tilth and precipitation windows for optimal seed germination.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💧</div>
+        <h3>Irrigation Advisor</h3>
+        <p>Precipitation balancing to advise whether to irrigate, postpone, or drain waterlogged fields.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧪</div>
+        <h3>Fertilizer Advisor</h3>
+        <p>Nutrient dosage schedule preventing rain leaching and chemical volatilization.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Spraying Advisory</h3>
+        <p>Wind drift threshold and rain wash-off safety windows for pest and fungicide sprays.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 AgriBot. All Rights Reserved.</p>
+    <p>Designed with ❤️ for modern farming communities.</p>
+  </footer>
+
+  <script>
+    // Theme Toggle
+    document.getElementById("theme-toggle").onclick = () => {
+      document.body.classList.toggle("light-mode");
+    };
+
+    // Loader
+    window.onload = () => {
+      document.getElementById("loader").style.display = "none";
+    };
+
+    // Scroll Animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    });
+    document.querySelectorAll(".card").forEach(el => observer.observe(el));
+  </script>
+
+  <script>
+    (function() {
+      var user = JSON.parse(localStorage.getItem('agribot_user') || 'null');
+      var navButtons = document.querySelector('.nav-buttons');
+      if (user && navButtons) {
+        var first = user.name.split(' ')[0];
+        navButtons.innerHTML = '';
+
+        var greeting = document.createElement('span');
+        greeting.style.color = '#47b2e4';
+        greeting.style.fontWeight = '600';
+        greeting.style.marginRight = '10px';
+        greeting.textContent = 'Hi, ' + first + '!';
+
+        var logoutBtn = document.createElement('a');
+        logoutBtn.href = '#';
+        logoutBtn.textContent = 'Logout';
+        logoutBtn.style.border = '1px solid #fff';
+        logoutBtn.style.padding = '8px 18px';
+        logoutBtn.style.borderRadius = '6px';
+        logoutBtn.style.textDecoration = 'none';
+        logoutBtn.style.color = '#fff';
+        logoutBtn.style.fontWeight = '500';
+        logoutBtn.style.transition = '0.2s';
+        logoutBtn.addEventListener('mouseover', function(){ this.style.background='#e05555'; });
+        logoutBtn.addEventListener('mouseout',  function(){ this.style.background='transparent'; });
+        logoutBtn.addEventListener('click', function(e){
+          e.preventDefault();
+          localStorage.removeItem('agribot_user');
+          window.location.href = 'index.html';
+        });
+
+        navButtons.appendChild(greeting);
+        navButtons.appendChild(logoutBtn);
+      }
+    })();
+  </script>
+</body>
+</html>

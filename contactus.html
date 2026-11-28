@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - AgriBot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { padding: 110px 20px 0; }
+
+    .contact-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 20px 60px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .contact-form-container {
+      background: var(--card-bg, rgba(255, 255, 255, 0.08));
+      color: #ffffff;
+      border: 1px solid var(--card-border, rgba(255, 255, 255, 0.14));
+      border-radius: var(--radius-md, 16px);
+      padding: 38px 34px;
+      width: 100%;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.3s ease;
+    }
+
+    .contact-form-container h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      background: linear-gradient(to right, #ffffff, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    .contact-subtitle {
+      text-align: center;
+      color: var(--text-muted, #c3d4d8);
+      font-size: 0.95rem;
+      margin-bottom: 26px;
+      line-height: 1.5;
+    }
+
+    .contact-form-container label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .contact-form-container input,
+    .contact-form-container textarea {
+      width: 100%;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      background: rgba(0, 0, 0, 0.25);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .contact-form-container input::placeholder,
+    .contact-form-container textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .contact-form-container input:focus,
+    .contact-form-container textarea:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .contact-form-container button {
+      width: 100%;
+      padding: 14px;
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+    }
+
+    .contact-form-container button:hover {
+      background: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+    }
+
+    .contact-form-container button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Light Mode Overrides for Contact Us */
+    body.light-mode .contact-form-container {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      border-color: rgba(16, 185, 129, 0.3);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    body.light-mode .contact-form-container h2 {
+      background: linear-gradient(to right, #065f46, #059669);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.light-mode .contact-subtitle {
+      color: #475569;
+    }
+
+    body.light-mode .contact-form-container label {
+      color: #1e293b;
+    }
+
+    body.light-mode .contact-form-container input,
+    body.light-mode .contact-form-container textarea {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    body.light-mode .contact-form-container input:focus,
+    body.light-mode .contact-form-container textarea:focus {
+      border-color: #10b981;
+      background: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 95px 14px 0; }
+      .contact-section { padding: 15px 6px 40px; }
+      .contact-form-container { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="navbar">
+      <a href="index.html" class="logo-container"><img src="logoo.png" alt="AgriBot" class="logo-img"></a>
+
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="agribot.html">AgriBot</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactus.html" class="active">Contact Us</a></li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button id="theme-toggle" title="Toggle Theme">🌙</button>
+        <div class="nav-buttons">
+          <a href="login.html" class="signin">Log In</a>
+          <a href="signup.html" class="signup">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="contact-section">
+    <div class="contact-form-container">
+      <h2>Contact Us</h2>
+      <p class="contact-subtitle">Have questions or feedback? Our agricultural technical advisory team is here to help.</p>
+      <div id="contact-status-msg" style="display:none;padding:12px;border-radius:8px;margin-bottom:18px;font-weight:600;text-align:center;"></div>
+      <form id="contact-form">
+        <label for="name">Name*</label>
+        <input type="text" id="name" name="name" required placeholder="Your name">
+
+        <label for="email">Email*</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX">
+
+        <label for="message">Message*</label>
+        <textarea id="message" name="message" rows="5" required placeholder="How can we assist your farming operations?"></textarea>
+
+        <button type="submit" id="contact-submit-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 AgriBot. All Rights Reserved.</p>
+    <p>Designed with ❤️ for modern farming communities.</p>
+  </footer>
+
+  <script>
+    // Theme Toggle
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.onclick = () => {
+        document.body.classList.toggle("light-mode");
+        themeBtn.textContent = document.body.classList.contains("light-mode") ? "☀️" : "🌙";
+      };
+    }
+
+    // Hamburger Mobile Menu
+    const hamburger = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    if (hamburger && navLinks) {
+      hamburger.onclick = () => {
+        navLinks.classList.toggle("active");
+      };
+    }
+  </script>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('contact-submit-btn');
+      const msg = document.getElementById('contact-status-msg');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const payload = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        message: document.getElementById('message').value
+      };
+
+      try {
+        let res;
+        try {
+          res = await fetch('http://127.0.0.1:8000/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {
+          res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        const data = await res.json();
+        msg.style.display = 'block';
+        msg.style.background = 'rgba(16, 185, 129, 0.2)';
+        msg.style.border = '1px solid rgba(16, 185, 129, 0.4)';
+        msg.style.color = '#6ee7b7';
+        msg.textContent = '✅ ' + (data.message || 'Message sent successfully! We will get back to you shortly.');
+        document.getElementById('contact-form').reset();
+      } catch (err) {
+        msg.style.display = 'block';
+        msg.style.background = 'rgba(239, 68, 68, 0.2)';
+        msg.style.border = '1px solid rgba(239, 68, 68, 0.4)';
+        msg.style.color = '#fca5a5';
+        msg.textContent = '❌ Failed to submit message. Please try again.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+      }
+    });
+  </script>
+
+  <script>
+    (function() {
+      var user = JSON.parse(localStorage.getItem('agribot_user') || 'null');
+      var navButtons = document.querySelector('.nav-buttons');
+      if (user && navButtons) {
+        var first = user.name.split(' ')[0];
+        navButtons.innerHTML = '';
+
+        var greeting = document.createElement('span');
+        greeting.style.color = '#47b2e4';
+        greeting.style.fontWeight = '600';
+        greeting.style.marginRight = '10px';
+        greeting.textContent = 'Hi, ' + first + '!';
+
+        var logoutBtn = document.createElement('a');
+        logoutBtn.href = '#';
+        logoutBtn.textContent = 'Logout';
+        logoutBtn.style.border = '1px solid #fff';
+        logoutBtn.style.padding = '8px 18px';
+        logoutBtn.style.borderRadius = '6px';
+        logoutBtn.style.textDecoration = 'none';
+        logoutBtn.style.color = '#fff';
+        logoutBtn.style.fontWeight = '500';
+        logoutBtn.style.transition = '0.2s';
+        logoutBtn.addEventListener('mouseover', function(){ this.style.background='#e05555'; });
+        logoutBtn.addEventListener('mouseout',  function(){ this.style.background='transparent'; });
+        logoutBtn.addEventListener('click', function(e){
+          e.preventDefault();
+          localStorage.removeItem('agribot_user');
+          window.location.href = 'index.html';
+        });
+
+        navButtons.appendChild(greeting);
+        navButtons.appendChild(logoutBtn);
+      }
+    })();
+  </script>
+</body>
+</html>

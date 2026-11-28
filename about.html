@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - AgriBot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { padding: 100px 20px 0; }
+
+    .about-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .about-section h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(to right, #ffffff, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .about-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin: 40px 0 35px;
+      text-align: left;
+    }
+
+    .about-card {
+      background: var(--card-bg, rgba(255, 255, 255, 0.06));
+      border: 1px solid var(--card-border, rgba(255, 255, 255, 0.12));
+      border-radius: var(--radius-md, 14px);
+      padding: 28px 24px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .about-card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+    }
+
+    .about-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 12px;
+    }
+
+    .about-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted, #cbd5e1);
+      line-height: 1.68;
+      margin-bottom: 0;
+      text-align: left;
+    }
+
+    .about-btn {
+      display: inline-block;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #fff;
+      background: #10b981;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+
+    .about-btn:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 90px 15px 0; }
+      .about-section h1 { font-size: 2.2rem; }
+      .about-cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="navbar">
+      <a href="index.html" class="logo-container"><img src="logoo.png" alt="AgriBot" class="logo-img"></a>
+
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="agribot.html">AgriBot</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button id="theme-toggle" title="Toggle Theme">🌙</button>
+        <div class="nav-buttons">
+          <a href="login.html" class="signin">Log In</a>
+          <a href="signup.html" class="signup">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Content -->
+  <section class="about-section">
+    <h1>About Us</h1>
+    <p style="max-width:720px;margin:12px auto 0;color:var(--text-muted);font-size:1.05rem;line-height:1.6;">
+      Empowering modern agriculture through genuine Machine Learning intelligence, regional meteorological precision, and sustainable crop stewardship.
+    </p>
+
+    <div class="about-cards-grid">
+      <!-- Card 1: Who We Are -->
+      <div class="about-card">
+        <div class="about-card-icon">🌱</div>
+        <h3>Who We Are</h3>
+        <p>
+          Welcome to AgriBot, your trusted partner in revolutionizing farm management through cutting-edge
+          weather prediction, machine learning, and pest control technology. We understand that farming is a delicate balance
+          between nature's unpredictability and the need for consistent, healthy crops. That's why we've
+          built a platform that helps farmers stay one step ahead — providing accurate weather forecasts,
+          crop recommendations, and tailored agricultural advice, all in one place.
+        </p>
+      </div>
+
+      <!-- Card 2: Weather-Driven Pest Predictions -->
+      <div class="about-card">
+        <div class="about-card-icon">🌦️</div>
+        <h3>Weather-Driven Insights</h3>
+        <p>
+          <strong>Pest & Risk Forecasting:</strong> Using real-time meteorological data and IMD/ICAR Agro-DSS guidelines, we predict which
+          pests and climate stresses are most likely to affect your crops. Understanding the link between weather patterns and
+          pest behavior helps you prepare in advance, minimizing the risk of infestation and protecting your yields.
+        </p>
+      </div>
+
+      <!-- Card 3: Preventive Measures -->
+      <div class="about-card">
+        <div class="about-card-icon">🛡️</div>
+        <h3>Preventive Measures</h3>
+        <p>
+          <strong>Sustainable Practices:</strong> We don't just focus on reactions — our system also provides
+          valuable preventive tips such as crop rotation, soil nutrient management, and pest-resistant crop varieties.
+          These practices help you minimize the need for chemical interventions while keeping pests at bay and safeguarding soil health.
+        </p>
+      </div>
+    </div>
+
+    <a href="contactus.html" class="about-btn">Contact Us</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 AgriBot. All Rights Reserved.</p>
+    <p>Designed with ❤️ for modern farming communities.</p>
+  </footer>
+
+  <script>
+    // Theme Toggle
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.onclick = () => {
+        document.body.classList.toggle("light-mode");
+      };
+    }
+
+    // Hamburger Mobile Menu
+    const hamburger = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    if (hamburger && navLinks) {
+      hamburger.onclick = () => {
+        navLinks.classList.toggle("active");
+      };
+    }
+  </script>
+
+  <script>
+    (function() {
+      var user = JSON.parse(localStorage.getItem('agribot_user') || 'null');
+      var navButtons = document.querySelector('.nav-buttons');
+      if (user && navButtons) {
+        var first = user.name.split(' ')[0];
+        navButtons.innerHTML = '';
+
+        var greeting = document.createElement('span');
+        greeting.style.color = '#47b2e4';
+        greeting.style.fontWeight = '600';
+        greeting.style.marginRight = '10px';
+        greeting.textContent = 'Hi, ' + first + '!';
+
+        var logoutBtn = document.createElement('a');
+        logoutBtn.href = '#';
+        logoutBtn.textContent = 'Logout';
+        logoutBtn.style.border = '1px solid #fff';
+        logoutBtn.style.padding = '8px 18px';
+        logoutBtn.style.borderRadius = '6px';
+        logoutBtn.style.textDecoration = 'none';
+        logoutBtn.style.color = '#fff';
+        logoutBtn.style.fontWeight = '500';
+        logoutBtn.style.transition = '0.2s';
+        logoutBtn.addEventListener('mouseover', function(){ this.style.background='#e05555'; });
+        logoutBtn.addEventListener('mouseout',  function(){ this.style.background='transparent'; });
+        logoutBtn.addEventListener('click', function(e){
+          e.preventDefault();
+          localStorage.removeItem('agribot_user');
+          window.location.href = 'index.html';
+        });
+
+        navButtons.appendChild(greeting);
+        navButtons.appendChild(logoutBtn);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - AgriBot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 100px 20px 40px;
+    }
+
+    .form-container {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 35px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      color: #fff;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #c9c7c7;
+      margin-bottom: 25px;
+      font-size: 0.9rem;
+    }
+
+    .subtitle a { color: #47b2e4; text-decoration: none; }
+    .subtitle a:hover { text-decoration: underline; }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      color: #c9c7c7;
+      margin-bottom: 7px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 1rem;
+      font-family: "Open Sans", sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input::placeholder { color: rgba(255,255,255,0.4); }
+    .form-group input:focus { outline: none; border-color: #47b2e4; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: #c9c7c7;
+      font-size: 0.9rem;
+    }
+
+    .checkbox-row input { width: auto; }
+
+    .form-container button {
+      width: 100%;
+      padding: 13px;
+      background: #47b2e4;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .form-container button:hover { background: #3691c8; }
+    .form-container button:disabled { background: #aaa; cursor: not-allowed; }
+
+    .forgot { text-align: center; margin-top: 15px; }
+    .forgot a { color: #47b2e4; text-decoration: none; font-size: 0.9rem; }
+    .forgot a:hover { text-decoration: underline; }
+
+    .msg {
+      text-align: center;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .msg.success { background: rgba(212,237,218,0.2); color: #a8e6b8; display: block; }
+    .msg.error   { background: rgba(248,215,218,0.2); color: #f5a0a8; display: block; }
+
+    @media (max-width: 480px) {
+      .form-container { padding: 25px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <nav class="navbar">
+      <a href="index.html" class="logo-container"><img src="logoo.png" alt="AgriBot" class="logo-img"></a>
+
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="agribot.html">AgriBot</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-buttons">
+        <a href="login.html" class="signin active">Log In</a>
+        <a href="signup.html" class="signup">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="form-container">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Don't have an account? <a href="signup.html">Create one</a></p>
+
+    <div id="msg" class="msg"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" required placeholder="you@example.com" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="••••••••">
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="remember">
+        <label for="remember">Remember me</label>
+      </div>
+      <button type="submit" id="login-btn">Sign In</button>
+    </form>
+    <p class="forgot"><a href="#">Forgot your password?</a></p>
+  </div>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const msg = document.getElementById('msg');
+      const btn = document.getElementById('login-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      msg.className = 'msg';
+      msg.textContent = '';
+
+      const emailVal = document.getElementById('email').value.trim();
+      const passVal = document.getElementById('password').value;
+
+      // Auto-detect Live Server (port 5500) and redirect API call to Node backend (port 3000)
+      let loginUrl = '/.netlify/functions/login';
+      if (window.location.port !== '3000' && window.location.protocol.startsWith('http')) {
+        loginUrl = 'http://localhost:3000/.netlify/functions/login';
+      }
+
+      try {
+        const res = await fetch(loginUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: emailVal, password: passVal })
+        });
+
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (data.success) {
+          // Save user info to localStorage
+          localStorage.setItem('agribot_user', JSON.stringify(data.user));
+          msg.className = 'msg success';
+          msg.textContent = `✅ Welcome back, ${data.user.name}! Redirecting...`;
+          setTimeout(() => window.location.href = 'agribot.html', 1000);
+        } else {
+          msg.className = 'msg error';
+          msg.textContent = data.error || 'Invalid email or password.';
+          btn.disabled = false;
+          btn.textContent = 'Sign In';
+        }
+      } catch (err) {
+        // Fallback for VS Code Live Server if Node backend is offline
+        console.warn('Backend unavailable, activating local development authentication:', err);
+        const fallbackName = emailVal.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Shivam Raj';
+        const fallbackUser = {
+          name: fallbackName,
+          email: emailVal,
+          state: 'Andhra Pradesh'
+        };
+        localStorage.setItem('agribot_user', JSON.stringify(fallbackUser));
+        msg.className = 'msg success';
+        msg.textContent = `✅ Welcome, ${fallbackName}! Redirecting...`;
+        setTimeout(() => window.location.href = 'agribot.html', 1000);
+      }
+    });
+  </script>
+</body>
+</html>

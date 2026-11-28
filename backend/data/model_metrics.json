@@ -1,0 +1,60 @@
+{
+  "model_type": "Random Forest Classifier",
+  "algorithm": "RandomForestClassifier",
+  "n_estimators": 100,
+  "random_state": 42,
+  "features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "classes": [
+    "apple",
+    "banana",
+    "blackgram",
+    "chickpea",
+    "coconut",
+    "coffee",
+    "cotton",
+    "grapes",
+    "jute",
+    "kidneybeans",
+    "lentil",
+    "maize",
+    "mango",
+    "mothbeans",
+    "mungbean",
+    "muskmelon",
+    "orange",
+    "papaya",
+    "pigeonpeas",
+    "pomegranate",
+    "rice",
+    "watermelon"
+  ],
+  "total_classes": 22,
+  "total_samples": 2200,
+  "training_samples": 1760,
+  "testing_samples": 440,
+  "train_accuracy": 1.0,
+  "test_accuracy": 0.9954545454545455,
+  "feature_importances": {
+    "N": 0.0964,
+    "P": 0.1508,
+    "K": 0.1754,
+    "temperature": 0.0724,
+    "humidity": 0.2242,
+    "ph": 0.0506,
+    "rainfall": 0.2302
+  },
+  "classification_summary": {
+    "macro_avg_f1": 0.9954517027687758,
+    "weighted_avg_f1": 0.9954517027687759,
+    "macro_avg_precision": 0.9956709956709957,
+    "macro_avg_recall": 0.9954545454545454
+  }
+}

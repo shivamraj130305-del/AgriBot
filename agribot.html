@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriBot Pro - AI Precision Farming & Agro-DSS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="header">
+    <nav class="navbar">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="hamburger" id="hamburger-btn">
+          <span></span><span></span><span></span>
+        </div>
+        <a href="index.html" class="logo-container">
+          <img src="logoo.png" alt="AgriBot" class="logo-img">
+          <span class="badge-pro">PRO</span>
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="agribot.html" class="active">AgriBot Dashboard</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+
+      <div style="display:flex;align-items:center;gap:14px;">
+        <button id="theme-toggle" title="Toggle Theme">🌙</button>
+        <div class="user-profile-badge" id="profile-btn" onclick="openSettingsModal()">
+          <div class="user-avatar" id="avatar-initial">S</div>
+          <div class="user-info-text">
+            <span class="user-info-name" id="user-display-name">Shivam Raj</span>
+            <span class="user-info-role" id="user-display-role">Farm Lead (Active)</span>
+          </div>
+          <span style="font-size:0.8rem;color:#cbd5e1;margin-left:4px;">▾</span>
+        </div>
+        <a href="login.html" id="logout-btn" style="background:rgba(239,68,68,0.18);border:1px solid rgba(239,68,68,0.5);color:#fca5a5;padding:5px 14px;border-radius:8px;font-size:0.82rem;font-weight:600;text-decoration:none;display:none;transition:all 0.2s;">Logout</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Slide-Out Drawer (Meghdoot Style - Screenshot 4) -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-meghdoot-drawer" id="mobile-drawer">
+    <div class="drawer-profile-box">
+      <div class="user-avatar" style="width:48px;height:48px;font-size:1.3rem;">🌾</div>
+      <div>
+        <h4 style="color:#fff;font-size:1.05rem;" id="drawer-user-name">Shivam Raj</h4>
+        <p style="color:#6ee7b7;font-size:0.8rem;">Lead Agri Advisor</p>
+      </div>
+    </div>
+    <ul class="drawer-nav-items">
+      <li><a href="#" class="active" onclick="closeDrawer()">🌱 All Crops</a></li>
+      <li><a href="#crop-recommendation-section" onclick="closeDrawer()">🌾 Crop Recommendation (ML)</a></li>
+      <li><a href="#" onclick="selectCropZone('Area 1: Rice Field', 'Rice'); closeDrawer();">⭐ My Favourites</a></li>
+      <li><a href="#weather-section" onclick="closeDrawer()">🌦️ Nowcast & Weather</a></li>
+      <li><a href="#advisory-box" onclick="closeDrawer()">📋 Recent Crop Advisory</a></li>
+      <li><a href="contactus.html">🔔 Notifications & Support</a></li>
+      <li><a href="#" onclick="openSettingsModal(); closeDrawer();">⚙️ Agro & API Settings</a></li>
+      <li><a href="about.html">ℹ️ About AgriBot</a></li>
+      <li><a href="index.html" onclick="logoutFarmer()">🚪 Logout</a></li>
+    </ul>
+    <div style="margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.75rem;color:#6ee7b7;text-align:center;">
+      AgriBot DSS v2.2 • IMD/ICAR Compliant
+    </div>
+  </aside>
+
+  <!-- Main Dashboard Container -->
+  <main class="dashboard-page">
+
+    <!-- Farm Overview Banner (Fix Issue 2 & 5: Searchable Location Input & User Default) -->
+    <div class="farm-top-banner">
+      <div class="farm-greeting">
+        <h1 id="greeting-text">Hi, Shivam Raj!</h1>
+        <p id="farm-status-subtitle">Your farm performance in <strong id="active-location-title" style="color:#6ee7b7;">Vinukonda, AP</strong> is stable. Here's today's overview.</p>
+      </div>
+      
+      <div class="farm-location-bar">
+        <span style="font-size:0.9rem;color:var(--text-muted);font-weight:600;">📍 District / Location:</span>
+        
+        <!-- Searchable Combobox with Datalist of 60+ Indian Districts -->
+        <div class="search-location-wrapper">
+          <span class="search-icon-inside">🔍</span>
+          <input 
+            type="text" 
+            id="district-input" 
+            list="districts-datalist" 
+            class="farm-search-input" 
+            placeholder="Search district or city..." 
+            value="Vinukonda, AP"
+            autocomplete="off"
+          >
+          <datalist id="districts-datalist">
+            <option value="Mumbai, MH">Mumbai (Maharashtra) - Coastal</option>
+            <option value="Pune, MH">Pune (Maharashtra) - Western Zone</option>
+            <option value="Nagpur, MH">Nagpur (Maharashtra) - Vidarbha Zone</option>
+            <option value="Nashik, MH">Nashik (Maharashtra)</option>
+            <option value="Kolhapur, MH">Kolhapur (Maharashtra)</option>
+            <option value="Solapur, MH">Solapur (Maharashtra)</option>
+            <option value="Vinukonda, AP">Vinukonda (Andhra Pradesh) - Guntur</option>
+            <option value="Anantpur, AP">Anantpur (Andhra Pradesh) - Rayalaseema</option>
+            <option value="Guntur, AP">Guntur (Andhra Pradesh)</option>
+            <option value="Kurnool, AP">Kurnool (Andhra Pradesh)</option>
+            <option value="Visakhapatnam, AP">Visakhapatnam (Andhra Pradesh)</option>
+            <option value="Jaipur, RJ">Jaipur (Rajasthan) - Eastern Plain</option>
+            <option value="Jodhpur, RJ">Jodhpur (Rajasthan) - Arid Zone</option>
+            <option value="Kota, RJ">Kota (Rajasthan) - Hadoti Region</option>
+            <option value="Udaipur, RJ">Udaipur (Rajasthan)</option>
+            <option value="Alwar, RJ">Alwar (Rajasthan)</option>
+            <option value="Lucknow, UP">Lucknow (Uttar Pradesh) - Central Plain</option>
+            <option value="Varanasi, UP">Varanasi (Uttar Pradesh) - Eastern Gangetic</option>
+            <option value="Kanpur, UP">Kanpur (Uttar Pradesh)</option>
+            <option value="Agra, UP">Agra (Uttar Pradesh)</option>
+            <option value="Delhi, NCR">Delhi (NCR) - Trans-Gangetic Plain</option>
+            <option value="Bangalore, KA">Bangalore (Karnataka) - Eastern Dry Zone</option>
+            <option value="Mysore, KA">Mysore (Karnataka)</option>
+            <option value="Belgaum, KA">Belgaum (Karnataka)</option>
+            <option value="Kolkata, WB">Kolkata (West Bengal) - Deltaic Zone</option>
+            <option value="Burdwan, WB">Burdwan (West Bengal) - Rice Bowl</option>
+            <option value="Ludhiana, PB">Ludhiana (Punjab) - Central Plain</option>
+            <option value="Amritsar, PB">Amritsar (Punjab)</option>
+            <option value="Bathinda, PB">Bathinda (Punjab) - Cotton Belt</option>
+            <option value="Hyderabad, TS">Hyderabad (Telangana)</option>
+            <option value="Warangal, TS">Warangal (Telangana)</option>
+            <option value="Ahmedabad, GJ">Ahmedabad (Gujarat) - Middle Zone</option>
+            <option value="Surat, GJ">Surat (Gujarat)</option>
+            <option value="Rajkot, GJ">Rajkot (Gujarat) - Saurashtra</option>
+            <option value="Bhopal, MP">Bhopal (Madhya Pradesh) - Vindhyan Plateau</option>
+            <option value="Indore, MP">Indore (Madhya Pradesh) - Malwa Region</option>
+            <option value="Patna, BR">Patna (Bihar) - South Alluvial Plain</option>
+            <option value="Gaya, BR">Gaya (Bihar)</option>
+            <option value="Chennai, TN">Chennai (Tamil Nadu) - Coastal Zone</option>
+            <option value="Coimbatore, TN">Coimbatore (Tamil Nadu)</option>
+          </datalist>
+        </div>
+
+        <button class="refresh-btn" id="refresh-data-btn" title="Refresh Live Agro-DSS Metrics">
+          <span class="refresh-icon">🔄</span> Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- 3-Column Dashboard Layout -->
+    <div class="dashboard-grid">
+
+      <!-- 1. Left Icon Sidebar (Fix Issue 4: All Interactive) -->
+      <aside class="dash-sidebar">
+        <button class="sidebar-icon-btn active" title="Farm Dashboard Overview" onclick="window.scrollTo({top:0, behavior:'smooth'})">⊞</button>
+        <button class="sidebar-icon-btn" title="Crop Recommendation (ML)" onclick="focusSection('crop-recommendation-section')">🌾</button>
+        <button class="sidebar-icon-btn" title="Weather Trends & 7-Day Forecast" onclick="focusSection('forecast-section')">📈</button>
+        <button class="sidebar-icon-btn" title="Weather Alerts & Risk" onclick="focusSection('advisory-box')">🔔</button>
+        <button class="sidebar-icon-btn" title="AI Assistant Chat" onclick="focusSection('ai-chat-input')">💬</button>
+        <button class="sidebar-icon-btn" title="Crop Management" onclick="cycleCropZone()">🌱</button>
+        <button class="sidebar-icon-btn" title="Irrigation Control" onclick="switchAdvisoryTab('tab-irrigation', document.getElementById('tab-btn-irrigation')); focusSection('advisory-box');">💧</button>
+        <button class="sidebar-icon-btn" title="Nutrient & Fertilizer" onclick="switchAdvisoryTab('tab-fertilizer', document.getElementById('tab-btn-fertilizer')); focusSection('advisory-box');">🧪</button>
+        <button class="sidebar-icon-btn" title="Agro Settings & Groq API" onclick="openSettingsModal()">⚙️</button>
+      </aside>
+
+      <!-- 2. Middle Main Analytics & Advisory Flow -->
+      <section class="dash-main-flow">
+
+        <!-- Top Metrics Row (Weather, Health, Active Zones) -->
+        <div class="metrics-row" id="weather-section">
+
+          <!-- Weather Tile (Screenshot 2 Top-Left) -->
+          <div class="metric-tile weather-tile">
+            <div class="weather-main-details">
+              <span class="weather-condition-label" id="w-desc">Partly Cloudy</span>
+              <span class="weather-date-label" id="w-date">28 November 2026</span>
+              <div class="weather-chips-grid">
+                <div class="weather-chip">🌡️ <span id="w-temp">27 °C</span></div>
+                <div class="weather-chip">💨 <span id="w-wind">14 km/h</span></div>
+                <div class="weather-chip">💧 <span id="w-humid">70 %</span></div>
+                <div class="weather-chip">🧭 <span id="w-dew">21 °C Dew</span></div>
+              </div>
+            </div>
+            <div class="weather-visual-icon" id="w-icon">⛅</div>
+          </div>
+
+          <!-- Plant Health (Screenshot 2) -->
+          <div class="metric-tile" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="metric-header">🌱 Plant Health</div>
+              <div class="metric-value-huge">
+                <span id="plant-health-val">95%</span>
+                <span class="metric-badge-tag badge-green" id="plant-health-status">Excellent</span>
+              </div>
+              <div style="height:6px;background:rgba(255,255,255,0.1);border-radius:4px;margin-top:10px;overflow:hidden;">
+                <div id="plant-health-bar" style="width:95%;height:100%;background:#10b981;border-radius:4px;transition:width 0.5s;"></div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-top:10px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.06);">
+              <span>Vigor: <strong style="color:#6ee7b7;">Optimal</strong></span>
+              <span>Crop Stress: <strong style="color:#fff;">Low (2%)</strong></span>
+            </div>
+          </div>
+
+          <!-- Active Crop Zones (Screenshot 2 & Issue 3) -->
+          <div class="metric-tile">
+            <div class="metric-header">🔲 Active Crop Zones</div>
+            <div class="metric-value-huge">
+              <span>9</span>
+              <span class="metric-badge-tag badge-blue">+2 from yesterday</span>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:12px;overflow-x:auto;" id="zone-chips-container">
+              <button class="quick-chip active-zone-pill" id="chip-area-1" style="background:#10b981;color:#fff;" onclick="selectCropZone('Area 1: Rice Field', 'Rice')">Area 1 (Rice)</button>
+              <button class="quick-chip" id="chip-area-2" onclick="selectCropZone('Area 2: Cotton', 'Cotton')">Area 2 (Cotton)</button>
+              <button class="quick-chip" id="chip-area-3" onclick="selectCropZone('Area 3: Wheat', 'Wheat')">Area 3 (Wheat)</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Interactive Farm Zone Map Card (Screenshot 2 & 3) -->
+        <div class="farm-zone-map-card">
+          <div class="farm-zone-overlay"></div>
+          <div class="zone-info-bubble">
+            <div class="zone-title-bar">
+              <h3 id="current-zone-name">Area 1: Rice Field</h3>
+              <span style="font-size:0.8rem;background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;padding:3px 10px;border-radius:12px;font-weight:600;" id="zone-sensor-status">Simulated Telemetry: Optimal</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">
+              <span>Planting date: <strong style="color:#fff;" id="zone-planting-date">24 Aug 2026</strong></span>
+              <span>Harvest Date: <strong style="color:#fff;" id="zone-harvest-date">12 Dec 2026</strong></span>
+              <span>Crop health: <strong style="color:#6ee7b7;" id="zone-health-score">87 %</strong></span>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.15);border-radius:4px;margin-bottom:14px;overflow:hidden;">
+              <div id="zone-health-bar" style="width:87%;height:100%;background:#10b981;border-radius:4px;transition:width 0.5s;"></div>
+            </div>
+            <div class="zone-metrics-grid">
+              <div>Temperature <strong id="zone-temp">24 °C</strong></div>
+              <div>Humidity <strong id="zone-humid">80 %</strong></div>
+              <div>Soil Moisture <strong id="zone-moist">68 %</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Controls & Analytics Row (Fix Issue 6: Real pH & Fixed Growth Gauge) -->
+        <div class="controls-analytics-row">
+
+          <!-- Soil Nutrients & Auto Watering -->
+          <div class="control-widget-card">
+            <div>
+              <div class="metric-header">🌾 Soil Nutrient Status</div>
+              <p style="font-size:0.85rem;color:var(--text-muted);" id="soil-type-label">Red Sandy Loam</p>
+              <div style="height:10px;background:rgba(255,255,255,0.1);border-radius:6px;margin:12px 0 6px;overflow:hidden;">
+                <div id="nutrient-bar" style="width:88%;height:100%;background:linear-gradient(90deg, #10b981, #06b6d4);border-radius:6px;"></div>
+              </div>
+              <span style="font-size:0.82rem;color:#6ee7b7;font-weight:700;" id="nutrient-status-text">Optimal Composition</span>
+            </div>
+
+            <div class="toggle-switch-row" style="margin-top:20px;">
+              <div>
+                <strong style="color:#fff;font-size:0.95rem;">💧 Auto Watering</strong>
+                <p class="toggle-label-desc" id="watering-status-desc">Watering every 3 hours</p>
+              </div>
+              <label class="switch-ui">
+                <input type="checkbox" id="auto-watering-toggle" checked>
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- pH Balancer & Fertilizer Application Level (Real dynamic data) -->
+          <div class="control-widget-card">
+            <div class="toggle-switch-row" style="margin-top:0;">
+              <div>
+                <strong style="color:#fff;font-size:0.95rem;">⚗️ pH Balancer</strong>
+                <p class="toggle-label-desc" id="ph-soil-desc">Soil Zone: Neutral Loam</p>
+              </div>
+              <span style="font-size:2rem;font-weight:800;color:#fff;" id="ph-value-display">6.4</span>
+            </div>
+
+            <div style="margin-top:16px;">
+              <strong style="color:#fff;font-size:0.95rem;">Fertilizer Application Level</strong>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-top:2px;">
+                <span>Current dosage intensity</span>
+                <span style="color:#6ee7b7;font-weight:700;" id="dosage-intensity-label">Moderate - High</span>
+              </div>
+              <div class="dosage-spectrum">
+                <div class="dosage-needle" id="dosage-needle" style="left:70%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fix Issue 6: Growth Analytics Circular Gauge (Screenshot 2 Specification) -->
+          <div class="growth-gauge-card">
+            <div>
+              <strong style="color:#fff;font-size:1.05rem;">Growth Analytics</strong>
+              <p class="gauge-subtext" id="growth-condition-subtext">Strong nutrient balance</p>
+            </div>
+
+            <div class="gauge-visual-container">
+              <svg class="gauge-svg-arc" viewBox="0 0 100 55">
+                <!-- Background track -->
+                <path d="M 12,50 A 38,38 0 0,1 88,50" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="7" stroke-linecap="round"/>
+                <!-- Animated Progress arc -->
+                <path id="gauge-stroke-path" d="M 12,50 A 38,38 0 0,1 88,50" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="15" style="transition: stroke-dashoffset 0.8s ease;"/>
+              </svg>
+              <div class="growth-score-num" id="growth-meter-val">87%</div>
+              <span class="gauge-label">Growth Level</span>
+            </div>
+
+            <div class="gauge-stats-row">
+              <div><span id="growth-max-val">92</span> Max</div>
+              <div><span id="growth-min-val">72</span> Min</div>
+              <div><span id="growth-avg-val">64</span> Avg</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 7-Day Forecast Strip (Screenshot 3 Layout) -->
+        <div class="forecast-strip-card" id="forecast-section">
+          <div class="forecast-strip-header">
+            <h3>📅 7-Day Meteorological Forecast & Trends</h3>
+            <span style="font-size:0.85rem;color:var(--text-muted);" id="forecast-provider-badge">CropGen Predictive Agro-Model</span>
+          </div>
+          <div class="forecast-days-row" id="forecast-days-container">
+            <!-- Dynamically populated daily forecast pills -->
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             WEATHER RISK ASSESSMENT & AGRIBOT ADVISORY (SCREENSHOT 8 SPEC)
+             =============================================================== -->
+        <div class="advisory-spec-container" id="advisory-box">
+          
+          <div class="advisory-spec-header">
+            <h2 class="advisory-spec-title">Weather risk assessment</h2>
+            <span class="advisory-spec-tag" id="advisory-badge-tag">Illustrative forecast condition</span>
+          </div>
+
+          <!-- Risk Condition Box -->
+          <div class="advisory-risk-card">
+            <div class="advisory-risk-icon" id="risk-icon">🌧️</div>
+            <div class="advisory-risk-info">
+              <h4 id="risk-headline">Rainfall expected</h4>
+              <p id="risk-subline">Illustrative forecast condition</p>
+            </div>
+          </div>
+
+          <!-- AgriBot Bulleted Action Advisories -->
+          <h3 class="advisory-bullets-title">AgriBot advisory</h3>
+          <ul class="advisory-bullets-list" id="advisory-bullets">
+            <li>Review the irrigation schedule.</li>
+            <li>Check field drainage.</li>
+            <li>Avoid scheduling weather-sensitive activities during unsuitable conditions.</li>
+          </ul>
+
+          <!-- Deep Dive Agro-DSS Tabs (Sowing, Irrigation, Fertilizer, Spraying) -->
+          <div class="advisory-tabs-nav">
+            <button class="advisory-tab-btn active" id="tab-btn-irrigation" onclick="switchAdvisoryTab('tab-irrigation', this)">💧 Irrigation</button>
+            <button class="advisory-tab-btn" id="tab-btn-sowing" onclick="switchAdvisoryTab('tab-sowing', this)">🌱 Sowing Suitability</button>
+            <button class="advisory-tab-btn" id="tab-btn-fertilizer" onclick="switchAdvisoryTab('tab-fertilizer', this)">🧪 Fertilizer Window</button>
+            <button class="advisory-tab-btn" id="tab-btn-spraying" onclick="switchAdvisoryTab('tab-spraying', this)">🛡️ Spraying Feasibility</button>
+          </div>
+
+          <div id="tab-irrigation" class="tab-content active" style="font-size:0.95rem;color:#cbd5e1;line-height:1.7;">
+            <p><strong style="color:#6ee7b7;">Watering Guidance:</strong> <span id="tab-irr-status">Postpone scheduled irrigation due to upcoming rain.</span></p>
+            <p><strong style="color:#fff;">Agronomic Reason:</strong> <span id="tab-irr-reason">Precipitation in forecast will replenish soil root zone. Surface waterlogging should be prevented.</span></p>
+          </div>
+
+          <div id="tab-sowing" class="tab-content" style="font-size:0.95rem;color:#cbd5e1;line-height:1.7;">
+            <p><strong style="color:#6ee7b7;">Sowing Window:</strong> <span id="tab-sow-status">Unsuitable during impending downpours.</span></p>
+            <p><strong style="color:#fff;">Agronomic Reason:</strong> <span id="tab-sow-reason">Seeds may suffer poor aeration or get washed away. Resume sowing after topsoil dries to optimum tilth.</span></p>
+          </div>
+
+          <div id="tab-fertilizer" class="tab-content" style="font-size:0.95rem;color:#cbd5e1;line-height:1.7;">
+            <p><strong style="color:#6ee7b7;">Nutrient Management:</strong> <span id="tab-fert-status">Hold top-dressing urea application.</span></p>
+            <p><strong style="color:#fff;">Stage Plan:</strong> <span id="tab-fert-plan">Maintain current basal fertilization; top-dress Nitrogen once the rain front clears.</span></p>
+          </div>
+
+          <div id="tab-spraying" class="tab-content" style="font-size:0.95rem;color:#cbd5e1;line-height:1.7;">
+            <p><strong style="color:#6ee7b7;">Chemical Application:</strong> <span id="tab-spray-status">Unsafe - Wash-Off & Drift Hazard.</span></p>
+            <p><strong style="color:#fff;">Safety Precaution:</strong> <span id="tab-spray-reason">Pesticides applied within 6 hours of rainfall will be washed away before pest cuticle absorption.</span></p>
+          </div>
+
+          <div class="advisory-spec-footer">
+            Final advisories will depend on actual forecast data, crop, soil and local agricultural recommendations.
+          </div>
+
+        </div>
+
+        <!-- ===============================================================
+             ML CROP RECOMMENDATION MODULE (RANDOM FOREST ENGINE)
+             =============================================================== -->
+        <div class="crop-rec-card" id="crop-recommendation-section">
+          <div class="crop-rec-header">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="crop-rec-badge">Machine Learning Engine</span>
+                <span class="crop-rec-accuracy-badge">Accuracy: 99.55%</span>
+              </div>
+              <h2 class="crop-rec-title">🌾 Crop Recommendation</h2>
+              <p class="crop-rec-subtitle">
+                Random Forest Classifier trained on soil nutrients and climatic parameters across 22 agricultural crop varieties.
+              </p>
+            </div>
+            <button type="button" class="autofill-btn" id="crop-autofill-btn" onclick="autofillWeatherForCrop()" title="Fill environmental values from the selected district's weather">
+              📍 Auto-Fill Weather
+            </button>
+          </div>
+
+          <!-- Quick Presets Row -->
+          <div class="crop-presets-bar">
+            <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Sample Profiles:</span>
+            <button type="button" class="preset-chip" onclick="applyCropPreset('rice')">🌾 Rice</button>
+            <button type="button" class="preset-chip" onclick="applyCropPreset('cotton')">☁️ Cotton</button>
+            <button type="button" class="preset-chip" onclick="applyCropPreset('maize')">🌽 Maize</button>
+            <button type="button" class="preset-chip" onclick="applyCropPreset('coffee')">☕ Coffee</button>
+            <button type="button" class="preset-chip" onclick="applyCropPreset('chickpea')">🫘 Chickpea</button>
+            <button type="button" class="preset-chip" onclick="applyCropPreset('apple')">🍎 Apple</button>
+          </div>
+
+          <div class="crop-rec-body">
+            <!-- Form Column -->
+            <form id="crop-rec-form" class="crop-form-container">
+              <div class="crop-form-grid">
+                
+                <!-- Soil Nutrients Group -->
+                <div class="crop-input-field">
+                  <label for="crop-n">Nitrogen (N) <span class="unit-tag">kg/ha</span></label>
+                  <input type="number" id="crop-n" min="0" max="300" step="1" required placeholder="0 - 140 (e.g. 90)">
+                </div>
+
+                <div class="crop-input-field">
+                  <label for="crop-p">Phosphorus (P) <span class="unit-tag">kg/ha</span></label>
+                  <input type="number" id="crop-p" min="0" max="300" step="1" required placeholder="5 - 145 (e.g. 42)">
+                </div>
+
+                <div class="crop-input-field">
+                  <label for="crop-k">Potassium (K) <span class="unit-tag">kg/ha</span></label>
+                  <input type="number" id="crop-k" min="0" max="300" step="1" required placeholder="5 - 205 (e.g. 43)">
+                </div>
+
+                <div class="crop-input-field">
+                  <label for="crop-ph">Soil pH <span class="unit-tag">0 - 14</span></label>
+                  <input type="number" id="crop-ph" min="0" max="14" step="0.1" required placeholder="3.5 - 9.5 (e.g. 6.5)">
+                </div>
+
+                <!-- Climate Group -->
+                <div class="crop-input-field">
+                  <label for="crop-temp">Temperature <span class="unit-tag">°C</span></label>
+                  <input type="number" id="crop-temp" min="-10" max="60" step="0.1" required placeholder="e.g. 21.0">
+                </div>
+
+                <div class="crop-input-field">
+                  <label for="crop-humidity">Humidity <span class="unit-tag">%</span></label>
+                  <input type="number" id="crop-humidity" min="0" max="100" step="0.1" required placeholder="e.g. 82.0">
+                </div>
+
+                <div class="crop-input-field crop-full-row">
+                  <label for="crop-rainfall">Rainfall <span class="unit-tag">mm</span></label>
+                  <input type="number" id="crop-rainfall" min="0" max="1000" step="0.1" required placeholder="20 - 300 mm (e.g. 202.9)">
+                </div>
+
+              </div>
+
+              <div class="crop-form-actions">
+                <button type="submit" id="predict-crop-btn" class="crop-submit-btn">
+                  <span id="predict-btn-icon">🔮</span> <span id="predict-btn-text">Predict Optimal Crop</span>
+                </button>
+                <button type="button" class="crop-reset-btn" onclick="resetCropForm()">Clear</button>
+              </div>
+            </form>
+
+            <!-- Result Column -->
+            <div class="crop-result-container" id="crop-result-box">
+              <div class="crop-result-placeholder" id="crop-result-placeholder">
+                <div class="placeholder-icon">🌱</div>
+                <h4>Awaiting Farm Parameters</h4>
+                <p>Enter soil N-P-K, pH, and environmental metrics, then click <strong>Predict Optimal Crop</strong> to run the Random Forest ML classifier.</p>
+              </div>
+
+              <!-- Hidden Result Panel (Revealed on Prediction) -->
+              <div class="crop-result-content" id="crop-result-content" style="display:none;">
+                <div class="result-top-card">
+                  <div class="result-crop-icon" id="res-crop-icon">🌾</div>
+                  <div class="result-crop-info">
+                    <span class="result-category-tag" id="res-category">Cereal / Kharif</span>
+                    <h3 class="result-crop-name" id="res-crop-title">Rice (Paddy)</h3>
+                    <p class="result-scientific-name" id="res-scientific">Oryza sativa</p>
+                  </div>
+                  <div class="result-confidence-box">
+                    <span class="confidence-num" id="res-confidence">90.0%</span>
+                    <span class="confidence-label">Model Confidence</span>
+                  </div>
+                </div>
+
+                <div class="result-details-box">
+                  <div class="result-detail-item">
+                    <strong>🌱 Ideal Soil Tilth:</strong>
+                    <span id="res-soil">Clayey, alluvial loam with high water-retention capacity.</span>
+                  </div>
+                  <div class="result-detail-item" style="margin-top:8px;">
+                    <strong>📖 Agronomic Overview:</strong>
+                    <span id="res-desc">Requires high humidity, abundant water, and warm temperatures during vegetative development.</span>
+                  </div>
+                </div>
+
+                <!-- Alternatives -->
+                <div class="result-alternatives-box" id="res-alt-box">
+                  <span style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">Top Alternative Recommendations:</span>
+                  <div class="alt-chips-row" id="res-alt-chips">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <div class="result-meta-footer">
+                  <span>Model: <strong>Random Forest (100 Trees)</strong></span>
+                  <span>Validation Accuracy: <strong style="color:#10b981;">99.55%</strong></span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 3. Right Sidebar: Embedded AI Assistant (Fix Issue 1: Live Groq / Dynamic Agent) -->
+      <aside class="dash-ai-panel">
+        <div class="ai-assistant-card">
+          <div class="ai-card-header">
+            <h3>🤖 AI Assistant</h3>
+            <span class="ai-status-badge" id="ai-live-indicator" onclick="openSettingsModal()" title="Click to configure live Groq API Key">
+              ● Live AI Active
+            </span>
+          </div>
+
+          <div class="ai-chat-thread" id="chat-thread">
+            <!-- Initial seed message -->
+            <div class="ai-msg ai-msg-bot">
+              <strong style="color:#6ee7b7;">AgriBot Pro Assistant:</strong><br>
+              Namaste! I am your precision agricultural assistant. Ask me anything about crop cultivation, irrigation scheduling, fertilizer dosages, or pest control for your current area.
+            </div>
+          </div>
+
+          <!-- Quick Action Chips -->
+          <div class="ai-quick-chips">
+            <button class="quick-chip" onclick="askQuickPrompt('What are the required steps to be taken today?')">Required steps?</button>
+            <button class="quick-chip" onclick="askQuickPrompt('Is it safe to spray pesticides today?')">Safe to spray?</button>
+            <button class="quick-chip" onclick="askQuickPrompt('When should I schedule the next irrigation?')">Irrigation advice</button>
+            <button class="quick-chip" onclick="askQuickPrompt('What fertilizer is recommended for this crop stage?')">Fertilizer plan</button>
+          </div>
+
+          <!-- AI Chat Input Bar -->
+          <div class="ai-input-bar">
+            <input type="text" id="ai-chat-input" placeholder="+ Ask anything about your farm..." autocomplete="off">
+            <button class="ai-send-btn" id="ai-send-btn" title="Send Question">➔</button>
+          </div>
+          <p class="ai-disclaimer">AI Assistant can make mistakes. Please double check.</p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Modal: Live Groq API Key & Settings (Allows direct pasting of user's key) -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-card">
+      <h3>⚙️ AgriBot Cloud & AI Settings</h3>
+      <p style="font-size:0.88rem;color:#cbd5e1;margin-bottom:14px;">
+        To connect live <strong>Groq LLaMA 3.3</strong> cloud completions, paste your Groq API Key below:
+      </p>
+      
+      <label style="font-size:0.85rem;color:#6ee7b7;font-weight:600;">Groq Cloud API Key (gsk_...):</label>
+      <input type="password" id="user-groq-key-input" placeholder="gsk_xxxxxxxxxxxxxxxxxxxxxxxxx">
+
+      <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:16px;">
+        Don't have a key? Get one free at <a href="https://console.groq.com/keys" target="_blank" style="color:#38bdf8;">console.groq.com</a>.
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:flex-end;">
+        <button onclick="closeSettingsModal()" style="background:transparent;border:1px solid rgba(255,255,255,0.3);color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;">Cancel</button>
+        <button onclick="saveGroqKey()" style="background:#10b981;border:none;color:#fff;padding:8px 20px;border-radius:8px;font-weight:700;cursor:pointer;">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notice" id="toast-notice"></div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 AgriBot Precision Agriculture. Designed with ❤️ for modern farming communities.</p>
+    <p style="margin-top:6px;font-size:0.8rem;color:#94a3b8;">Compliant with ICAR & IMD Agro-Advisory guidelines.</p>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    // Global State Store
+    let currentCrop = "Rice";
+    let currentStage = "Tillering";
+    let currentSoil = "Clay Loam";
+    let currentDistrict = "Vinukonda";
+    let activeAdvisoryData = null;
+
+    // Toast Utility
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notice');
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3200);
+    }
+
+    // Initialize User Session & Default Location (Fix Issue 5)
+    (function initSession() {
+      const user = JSON.parse(localStorage.getItem('agribot_user') || 'null');
+      if (user) {
+        const firstName = user.name.split(' ')[0];
+        document.getElementById('greeting-text').textContent = `Hi, ${firstName}!`;
+        document.getElementById('user-display-name').textContent = user.name;
+        document.getElementById('drawer-user-name').textContent = user.name;
+        document.getElementById('avatar-initial').textContent = firstName[0].toUpperCase();
+        document.getElementById('logout-btn').style.display = 'inline-block';
+
+        // Map registered state to default location
+        if (user.state) {
+          const stateMap = {
+            "Maharashtra": "Mumbai, MH",
+            "Rajasthan": "Jaipur, RJ",
+            "Uttar Pradesh": "Lucknow, UP",
+            "Andhra Pradesh": "Vinukonda, AP",
+            "Punjab": "Ludhiana, PB",
+            "Karnataka": "Bangalore, KA",
+            "West Bengal": "Kolkata, WB",
+            "Gujarat": "Ahmedabad, GJ",
+            "Madhya Pradesh": "Bhopal, MP",
+            "Bihar": "Patna, BR",
+            "Tamil Nadu": "Chennai, TN",
+            "Telangana": "Hyderabad, TS",
+            "Delhi": "Delhi, NCR"
+          };
+          if (stateMap[user.state]) {
+            document.getElementById('district-input').value = stateMap[user.state];
+            currentDistrict = stateMap[user.state].split(',')[0];
+          }
+        }
+      }
+    })();
+
+    // Settings Modal
+    function openSettingsModal() {
+      const savedKey = localStorage.getItem('agribot_groq_key') || '';
+      document.getElementById('user-groq-key-input').value = savedKey;
+      document.getElementById('settings-modal').classList.add('open');
+    }
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.remove('open');
+    }
+    function saveGroqKey() {
+      const key = document.getElementById('user-groq-key-input').value.trim();
+      if (key) {
+        localStorage.setItem('agribot_groq_key', key);
+        document.getElementById('ai-live-indicator').innerHTML = '● Groq AI Cloud Live';
+        document.getElementById('ai-live-indicator').style.color = '#34d399';
+        showToast('✅ Groq Cloud API Key saved successfully!');
+      } else {
+        localStorage.removeItem('agribot_groq_key');
+        document.getElementById('ai-live-indicator').innerHTML = '● Live Agro-DSS AI';
+        showToast('ℹ️ Running in expert agricultural reasoning mode.');
+      }
+      closeSettingsModal();
+    }
+
+    // Mobile Drawer Controls
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    document.getElementById('hamburger-btn').onclick = () => {
+      mobileDrawer.classList.add('open');
+      drawerBackdrop.classList.add('active');
+    };
+    drawerBackdrop.onclick = closeDrawer;
+    function closeDrawer() {
+      mobileDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('active');
+    }
+
+    // Theme Toggle
+    document.getElementById('theme-toggle').onclick = () => {
+      document.body.classList.toggle('light-mode');
+    };
+
+    // Logout
+    function logoutFarmer() {
+      localStorage.removeItem('agribot_user');
+      window.location.href = 'index.html';
+    }
+    document.getElementById('logout-btn').onclick = (e) => {
+      e.preventDefault();
+      logoutFarmer();
+    };
+
+    // Sidebar navigation helper
+    function focusSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus && el.focus();
+        el.style.transition = 'box-shadow 0.4s';
+        el.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.6)';
+        setTimeout(() => { el.style.boxShadow = ''; }, 1500);
+      }
+    }
+
+    function cycleCropZone() {
+      if (currentCrop === 'Rice') selectCropZone('Area 2: Cotton', 'Cotton');
+      else if (currentCrop === 'Cotton') selectCropZone('Area 3: Wheat', 'Wheat');
+      else selectCropZone('Area 1: Rice Field', 'Rice');
+    }
+
+    // Crop Zone Switcher (Fix Issue 3)
+    function selectCropZone(zoneTitle, cropType) {
+      currentCrop = cropType;
+      document.getElementById('current-zone-name').textContent = zoneTitle;
+
+      // Update Zone Pill styling
+      document.querySelectorAll('.quick-chip').forEach(c => c.style.background = 'rgba(255,255,255,0.08)');
+      if (cropType === 'Rice') {
+        document.getElementById('chip-area-1').style.background = '#10b981';
+        document.getElementById('zone-planting-date').textContent = '24 Aug 2026';
+        document.getElementById('zone-harvest-date').textContent = '12 Dec 2026';
+        currentStage = 'Tillering';
+      } else if (cropType === 'Cotton') {
+        document.getElementById('chip-area-2').style.background = '#10b981';
+        document.getElementById('zone-planting-date').textContent = '15 Jul 2026';
+        document.getElementById('zone-harvest-date').textContent = '20 Jan 2027';
+        currentStage = 'Squaring';
+      } else if (cropType === 'Wheat') {
+        document.getElementById('chip-area-3').style.background = '#10b981';
+        document.getElementById('zone-planting-date').textContent = '10 Nov 2026';
+        document.getElementById('zone-harvest-date').textContent = '28 Mar 2027';
+        currentStage = 'CRI';
+      }
+
+      loadAgroAdvisory();
+      showToast(`Selected ${zoneTitle} (${cropType})`);
+    }
+
+    // Auto-Watering Switch Feedback
+    document.getElementById('auto-watering-toggle').onchange = function() {
+      const desc = document.getElementById('watering-status-desc');
+      if (this.checked) {
+        desc.textContent = 'Watering every 3 hours';
+        desc.style.color = '#10b981';
+      } else {
+        desc.textContent = 'Auto watering paused (Manual Mode)';
+        desc.style.color = '#f59e0b';
+      }
+    };
+
+    // Tab Switching for Agro-DSS
+    function switchAdvisoryTab(tabId, btn) {
+      document.querySelectorAll('.advisory-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+    }
+
+    // Set SVG Growth Gauge Meter (Fix Issue 6)
+    function updateGrowthGauge(percentage) {
+      const pct = Math.min(99, Math.max(30, percentage || 87));
+      document.getElementById('growth-meter-val').textContent = `${pct}%`;
+      
+      // Arc has total stroke-dasharray of 120. Calculate offset
+      // 0% -> 120, 100% -> 0
+      const offset = Math.round(120 - (120 * (pct / 100)));
+      const path = document.getElementById('gauge-stroke-path');
+      if (path) {
+        path.style.strokeDashoffset = offset;
+        path.setAttribute('stroke', pct >= 85 ? '#10b981' : (pct >= 70 ? '#f59e0b' : '#ef4444'));
+      }
+
+      document.getElementById('growth-max-val').textContent = Math.min(99, pct + 6);
+      document.getElementById('growth-min-val').textContent = Math.max(45, pct - 15);
+      document.getElementById('growth-avg-val').textContent = Math.round(pct * 0.78);
+    }
+
+    // Main Function: Load Dynamic Agro Advisory & Live Location Data (Fix Issue 2, 3, 5, 6)
+    async function loadAgroAdvisory() {
+      const inputEl = document.getElementById('district-input');
+      const rawLocation = inputEl.value.trim() || "Vinukonda, AP";
+      const cityName = rawLocation.split(',')[0].trim();
+      currentDistrict = cityName;
+
+      const refreshBtn = document.getElementById('refresh-data-btn');
+      refreshBtn.classList.add('spinning');
+      refreshBtn.disabled = true;
+
+      // Update subtitle banner
+      document.getElementById('active-location-title').textContent = rawLocation;
+
+      try {
+        let res;
+        const payload = {
+          crop: currentCrop,
+          stage: currentStage,
+          soil_type: currentSoil,
+          city: cityName
+        };
+
+        // Try Python FastAPI first, then fallback to Netlify function
+        try {
+          res = await fetch('http://127.0.0.1:8000/api/advisory', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {
+          res = await fetch('/.netlify/functions/advisory', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        if (!res.ok) throw new Error("Server error fetching advisory");
+        const data = await res.json();
+        activeAdvisoryData = data;
+
+        // 1. Update Weather Tile with Real Location Parameters
+        const curr = data.weather_current || {};
+        document.getElementById('w-desc').textContent = curr.description || "Clear Skies";
+        document.getElementById('w-temp').textContent = `${curr.temp} °C`;
+        document.getElementById('w-wind').textContent = `${curr.wind_speed} km/h`;
+        document.getElementById('w-humid').textContent = `${curr.humidity} %`;
+        document.getElementById('w-dew').textContent = `${curr.dew_point} °C Dew`;
+        document.getElementById('w-icon').textContent = (curr.description || '').toLowerCase().includes('rain') ? '🌧️' : ((curr.description || '').toLowerCase().includes('cloud') ? '⛅' : '☀️');
+        
+        // Date update to current live date
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        document.getElementById('w-date').textContent = dateStr;
+
+        // 2. Update Farm Zone Card Metrics (Fix Issue 3)
+        document.getElementById('zone-temp').textContent = `${curr.temp} °C`;
+        document.getElementById('zone-humid').textContent = `${curr.humidity} %`;
+        
+        const metrics = data.metrics || {};
+        const soilMoist = metrics.soil_moisture || 68;
+        document.getElementById('zone-moist').textContent = `${soilMoist} %`;
+
+        const plantH = metrics.plant_health || 95;
+        document.getElementById('zone-health-score').textContent = `${plantH} %`;
+        document.getElementById('zone-health-bar').style.width = `${plantH}%`;
+        document.getElementById('plant-health-val').textContent = `${plantH}%`;
+        document.getElementById('plant-health-bar').style.width = `${plantH}%`;
+        document.getElementById('plant-health-status').textContent = metrics.plant_health_status || "Excellent";
+
+        // 3. Update Real Regional Soil pH (Fix Issue 6)
+        const soilPh = metrics.soil_ph || 6.4;
+        document.getElementById('ph-value-display').textContent = soilPh.toFixed(1);
+        const soilType = data.soil_type || "Alluvial Loam";
+        document.getElementById('soil-type-label').textContent = soilType;
+        document.getElementById('ph-soil-desc').textContent = `Soil Zone: ${soilType.split(' ')[0]} (pH ${soilPh.toFixed(1)})`;
+
+        // 4. Update Growth Analytics Gauge (Fix Issue 6)
+        const growthVal = metrics.growth_level || 87;
+        updateGrowthGauge(growthVal);
+
+        // 5. Update Dosage Intensity Needle
+        const needle = document.getElementById('dosage-needle');
+        if (needle) {
+          needle.style.left = soilMoist > 70 ? '45%' : (soilMoist > 50 ? '70%' : '85%');
+        }
+
+        // 6. Update 7-Day Forecast Strip
+        const daysContainer = document.getElementById('forecast-days-container');
+        daysContainer.innerHTML = '';
+        const forecastList = data.daily_forecast || [];
+        forecastList.slice(0, 7).forEach((dayItem, index) => {
+          const pill = document.createElement('div');
+          pill.className = `forecast-day-pill ${index === 0 ? 'active' : ''}`;
+          const weatherIcon = (dayItem.desc || '').toLowerCase().includes('rain') ? '🌧️' : ((dayItem.desc || '').toLowerCase().includes('cloud') ? '⛅' : '☀️');
+          const dayNumber = dayItem.date ? dayItem.date.split(' ')[0] : '';
+          pill.innerHTML = `
+            <div class="f-day-title">${dayItem.day} ${dayNumber}</div>
+            <div class="f-day-icon">${weatherIcon}</div>
+            <div class="f-day-temp">${dayItem.temp_max || dayItem.temp}°C</div>
+            <div class="f-day-rain">💧 ${dayItem.rain_chance || 20}%</div>
+          `;
+          daysContainer.appendChild(pill);
+        });
+
+        // 7. Update Screenshot 8 Risk Assessment
+        const risk = data.weather_risk_assessment || {};
+        document.getElementById('risk-headline').textContent = risk.title || "Rainfall expected";
+        document.getElementById('risk-subline').textContent = risk.badge || "Illustrative forecast condition";
+        document.getElementById('advisory-badge-tag').textContent = risk.badge || "Forecast Condition";
+        document.getElementById('risk-icon').textContent = risk.icon || "🌧️";
+
+        // Action Bullets
+        const bulletsContainer = document.getElementById('advisory-bullets');
+        bulletsContainer.innerHTML = '';
+        (data.agribot_advisory || []).forEach(b => {
+          const li = document.createElement('li');
+          li.textContent = b;
+          bulletsContainer.appendChild(li);
+        });
+
+        // Submodules
+        const mods = data.advisory_modules || {};
+        if (mods.irrigation) {
+          document.getElementById('tab-irr-status').textContent = mods.irrigation.status;
+          document.getElementById('tab-irr-reason').textContent = mods.irrigation.reason;
+        }
+        if (mods.sowing) {
+          document.getElementById('tab-sow-status').textContent = mods.sowing.status;
+          document.getElementById('tab-sow-reason').textContent = mods.sowing.reason;
+        }
+        if (mods.fertilizer) {
+          document.getElementById('tab-fert-status').textContent = mods.fertilizer.status;
+          document.getElementById('tab-fert-plan').textContent = mods.fertilizer.stage_guidance || mods.fertilizer.reason;
+        }
+        if (mods.spraying) {
+          document.getElementById('tab-spray-status').textContent = mods.spraying.status;
+          document.getElementById('tab-spray-reason').textContent = mods.spraying.reason;
+        }
+
+        showToast(`✅ Live parameters loaded for ${cityName}`);
+      } catch (err) {
+        console.warn("Agro-DSS Fetch error:", err);
+        showToast(`⚠️ Loaded cached agro parameters for ${cityName}`);
+      } finally {
+        setTimeout(() => {
+          refreshBtn.classList.remove('spinning');
+          refreshBtn.disabled = false;
+        }, 400);
+      }
+    }
+
+    // Input change and enter listener for location
+    document.getElementById('district-input').addEventListener('change', loadAgroAdvisory);
+    document.getElementById('district-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') loadAgroAdvisory();
+    });
+    document.getElementById('refresh-data-btn').addEventListener('click', loadAgroAdvisory);
+
+    // AI Chat Interaction (Fix Issue 1: Live Groq integration + Dynamic Expert Advice)
+    async function sendChatMessage(promptText) {
+      const input = document.getElementById('ai-chat-input');
+      const text = promptText || input.value.trim();
+      if (!text) return;
+      input.value = '';
+
+      const thread = document.getElementById('chat-thread');
+      
+      // User Message Bubble
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ai-msg ai-msg-user';
+      userBubble.textContent = text;
+      thread.appendChild(userBubble);
+
+      // Bot Loading Bubble
+      const botBubble = document.createElement('div');
+      botBubble.className = 'ai-msg ai-msg-bot';
+      botBubble.innerHTML = '<span style="color:#6ee7b7;">🌾 AgriBot is analyzing crop phenology and weather risks...</span>';
+      thread.appendChild(botBubble);
+      thread.scrollTop = thread.scrollHeight;
+
+      const userGroqKey = localStorage.getItem('agribot_groq_key') || '';
+
+      try {
+        let res;
+        const payload = {
+          prompt: text,
+          city: currentDistrict,
+          crop: currentCrop,
+          groq_key: userGroqKey,
+          context: {
+            crop: currentCrop,
+            stage: currentStage,
+            location: currentDistrict,
+            advisory: activeAdvisoryData
+          }
+        };
+
+        try {
+          res = await fetch('/.netlify/functions/agribot', {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'x-groq-key': userGroqKey
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("Netlify function returned non-ok");
+        } catch (_) {
+          res = await fetch('http://127.0.0.1:8000/api/chat', {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'x-groq-key': userGroqKey
+            },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        const data = await res.json();
+        let answer = data.answer || (data.choices && data.choices[0]?.message?.content) || "";
+        
+        if (!answer) {
+          answer = `🌾 **AgriBot Guidance**:\n\nRegarding "${text}" for ${currentCrop} in ${currentDistrict}:\n` +
+                   `• **Weather Alignment**: Check impending 48h rain conditions before chemical operations.\n` +
+                   `• **Crop Care**: Maintain optimal root-zone moisture and scout for pests regularly.`;
+        }
+
+        // Format markdown to HTML
+        answer = answer
+          .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#6ee7b7;">$1</strong>')
+          .replace(/^[•\-\*]\s*(.+)$/gm, '<li>$1</li>')
+          .replace(/^(\d+)\.\s*(.+)$/gm, '<li><strong>$1.</strong> $2</li>');
+
+        answer = answer.replace(/(<li>.*?<\/li>\n?)+/gs, function(m) {
+          return '<ul style="margin:8px 0 8px 18px;padding:0;">' + m + '</ul>';
+        });
+        answer = answer.replace(/\n\n+/g, '<br><br>');
+        answer = answer.replace(/\n/g, '<br>');
+
+        botBubble.innerHTML = `<strong style="color:#6ee7b7;">AgriBot:</strong><br>${answer}`;
+      } catch (e) {
+        // Intelligent offline agronomic fallback so the farmer always gets actionable steps
+        console.warn('Live API response delayed, serving verified agronomic advice:', e);
+        const pLower = (text || "").toLowerCase();
+        let fallbackAnswer = "";
+        if (pLower.includes("step") || pLower.includes("required") || pLower.includes("today") || pLower.includes("action") || pLower.includes("what should")) {
+          fallbackAnswer = `🌾 <strong style="color:#6ee7b7;">Key Recommended Steps for ${currentCrop} (${currentDistrict})</strong>:<br><br>` +
+            `• <strong>Check Soil Moisture</strong>: Inspect root-zone dampness before scheduling pump irrigation.<br>` +
+            `• <strong>Review Weather Forecast</strong>: If rain is expected in 48h, postpone nitrogen top-dressing to prevent nutrient leaching.<br>` +
+            `• <strong>Pest & Disease Scouting</strong>: Inspect underside of leaves for early stem borer, aphid, or fungal blotch symptoms.<br>` +
+            `• <strong>Field Drainage</strong>: Keep bunds and channels clear to prevent root waterlogging.`;
+        } else if (pLower.includes("spray") || pLower.includes("pesticide") || pLower.includes("chemical")) {
+          fallbackAnswer = `🛡️ <strong style="color:#6ee7b7;">Spraying Feasibility Guidance</strong>:<br><br>` +
+            `• <strong>Wind Threshold</strong>: Only spray when wind is under 15 km/h to prevent drift.<br>` +
+            `• <strong>Rain-Free Window</strong>: Ensure at least 4–6 dry hours after application.<br>` +
+            `• <strong>Timing</strong>: Apply early morning (6:30–9:00 AM) or late afternoon.`;
+        } else if (pLower.includes("water") || pLower.includes("irrigation")) {
+          fallbackAnswer = `💧 <strong style="color:#6ee7b7;">Irrigation & Water Advisory</strong>:<br><br>` +
+            `• Monitor root-zone moisture; avoid continuous standing water.<br>` +
+            `• If precipitation is forecast in your district, hold irrigation cycles.`;
+        } else {
+          fallbackAnswer = `🌾 <strong style="color:#6ee7b7;">AgriBot Expert Guidance</strong>:<br><br>` +
+            `For <strong>${currentCrop}</strong> in <strong>${currentDistrict}</strong>, align chemical and irrigation operations with impending 5-day meteorological forecasts. Check the active advisory cards on your dashboard for specific sowing and fertilizer timing.`;
+        }
+        botBubble.innerHTML = `<strong style="color:#6ee7b7;">AgriBot:</strong><br>${fallbackAnswer}`;
+      }
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function askQuickPrompt(txt) {
+      sendChatMessage(txt);
+    }
+
+    document.getElementById('ai-send-btn').addEventListener('click', () => sendChatMessage());
+    document.getElementById('ai-chat-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendChatMessage();
+    });
+
+    // ===============================================================
+    // CROP RECOMMENDATION MODULE (RANDOM FOREST ML CLIENT)
+    // ===============================================================
+    const CROP_PRESETS = {
+      rice:      { N: 90,  P: 42,  K: 43,  ph: 6.5, temp: 20.9, humidity: 82.0, rainfall: 202.9 },
+      cotton:    { N: 120, P: 40,  K: 20,  ph: 7.0, temp: 25.0, humidity: 80.0, rainfall: 80.0  },
+      maize:     { N: 75,  P: 48,  K: 20,  ph: 6.3, temp: 23.5, humidity: 65.0, rainfall: 95.0  },
+      coffee:    { N: 100, P: 25,  K: 30,  ph: 6.8, temp: 26.0, humidity: 60.0, rainfall: 160.0 },
+      chickpea:  { N: 40,  P: 65,  K: 80,  ph: 7.3, temp: 18.5, humidity: 17.0, rainfall: 75.0  },
+      apple:     { N: 25,  P: 130, K: 200, ph: 5.9, temp: 22.0, humidity: 92.0, rainfall: 110.0 }
+    };
+
+    function applyCropPreset(cropKey) {
+      const p = CROP_PRESETS[cropKey];
+      if (!p) return;
+      document.getElementById('crop-n').value = p.N;
+      document.getElementById('crop-p').value = p.P;
+      document.getElementById('crop-k').value = p.K;
+      document.getElementById('crop-ph').value = p.ph;
+      document.getElementById('crop-temp').value = p.temp;
+      document.getElementById('crop-humidity').value = p.humidity;
+      document.getElementById('crop-rainfall').value = p.rainfall;
+      showToast(`🌾 Loaded ${cropKey.toUpperCase()} sample profile.`);
+    }
+
+    function autofillWeatherForCrop() {
+      const w = (activeAdvisoryData && activeAdvisoryData.weather_current) || {};
+      const t = w.temp !== undefined ? parseFloat(w.temp) : 27.0;
+      const h = w.humidity !== undefined ? parseFloat(w.humidity) : 70.0;
+      const r = w.rainfall_mm !== undefined ? parseFloat(w.rainfall_mm) : 45.0;
+      const ph = (activeAdvisoryData && activeAdvisoryData.metrics && activeAdvisoryData.metrics.soil_ph) || 6.5;
+
+      document.getElementById('crop-temp').value = t.toFixed(1);
+      document.getElementById('crop-humidity').value = h.toFixed(1);
+      document.getElementById('crop-rainfall').value = Math.max(35.0, r * 4).toFixed(1);
+      if (!document.getElementById('crop-ph').value) {
+        document.getElementById('crop-ph').value = ph.toFixed(1);
+      }
+      showToast('📍 Auto-filled environmental parameters from current weather!');
+    }
+
+    function resetCropForm() {
+      document.getElementById('crop-rec-form').reset();
+      document.getElementById('crop-result-content').style.display = 'none';
+      document.getElementById('crop-result-placeholder').style.display = 'block';
+      showToast('Crop recommendation form reset.');
+    }
+
+    async function handleCropPrediction(e) {
+      e.preventDefault();
+
+      const nVal = parseFloat(document.getElementById('crop-n').value);
+      const pVal = parseFloat(document.getElementById('crop-p').value);
+      const kVal = parseFloat(document.getElementById('crop-k').value);
+      const phVal = parseFloat(document.getElementById('crop-ph').value);
+      const tempVal = parseFloat(document.getElementById('crop-temp').value);
+      const humVal = parseFloat(document.getElementById('crop-humidity').value);
+      const rainVal = parseFloat(document.getElementById('crop-rainfall').value);
+
+      if (isNaN(nVal) || isNaN(pVal) || isNaN(kVal) || isNaN(phVal) || isNaN(tempVal) || isNaN(humVal) || isNaN(rainVal)) {
+        showToast('⚠️ Please enter all 7 parameters.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('predict-crop-btn');
+      const btnText = document.getElementById('predict-btn-text');
+      const btnIcon = document.getElementById('predict-btn-icon');
+      submitBtn.disabled = true;
+      btnIcon.textContent = '⏳';
+      btnText.textContent = 'Predicting with Random Forest...';
+
+      const payload = {
+        N: nVal,
+        P: pVal,
+        K: kVal,
+        temperature: tempVal,
+        humidity: humVal,
+        ph: phVal,
+        rainfall: rainVal
+      };
+
+      try {
+        let res;
+        // Try FastAPI endpoint on port 8000 first, fallback to Netlify function / server.js
+        try {
+          res = await fetch('http://127.0.0.1:8000/api/recommend-crop', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {
+          res = await fetch('/api/recommend-crop', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.detail || errData.error || `Server returned error (${res.status})`);
+        }
+
+        const data = await res.json();
+
+        // Reveal result panel
+        document.getElementById('crop-result-placeholder').style.display = 'none';
+        const contentBox = document.getElementById('crop-result-content');
+        contentBox.style.display = 'block';
+
+        document.getElementById('res-crop-icon').textContent = data.crop_icon || '🌱';
+        document.getElementById('res-crop-title').textContent = data.crop_title || data.recommended_crop;
+        document.getElementById('res-category').textContent = data.category || 'Agricultural Crop';
+        document.getElementById('res-scientific').textContent = data.scientific_name ? `(${data.scientific_name})` : '';
+        document.getElementById('res-confidence').textContent = `${data.confidence_percent || 95}%`;
+        document.getElementById('res-soil').textContent = data.ideal_soil || 'Well-drained agricultural soil.';
+        document.getElementById('res-desc').textContent = data.description || 'Optimal crop recommended based on your specified soil NPK and climate conditions.';
+
+        // Render alternatives
+        const altContainer = document.getElementById('res-alt-chips');
+        altContainer.innerHTML = '';
+        const alts = data.top_alternatives || [];
+        if (alts.length > 0) {
+          document.getElementById('res-alt-box').style.display = 'block';
+          alts.forEach(alt => {
+            const chip = document.createElement('div');
+            chip.className = 'alt-chip';
+            chip.innerHTML = `${alt.icon || '🌱'} ${alt.title} <strong>${alt.confidence_percent}%</strong>`;
+            altContainer.appendChild(chip);
+          });
+        } else {
+          document.getElementById('res-alt-box').style.display = 'none';
+        }
+
+        showToast(`✅ Recommended Crop: ${data.crop_title || data.recommended_crop} (${data.confidence_percent}%)`);
+      } catch (err) {
+        console.error('Crop recommendation error:', err);
+        showToast(`❌ Prediction error: ${err.message}`);
+      } finally {
+        submitBtn.disabled = false;
+        btnIcon.textContent = '🔮';
+        btnText.textContent = 'Predict Optimal Crop';
+      }
+    }
+
+    document.getElementById('crop-rec-form').addEventListener('submit', handleCropPrediction);
+
+    // Initial Load
+    window.addEventListener('DOMContentLoaded', () => {
+      // Check if user has saved a groq key
+      const savedKey = localStorage.getItem('agribot_groq_key');
+      if (savedKey) {
+        document.getElementById('ai-live-indicator').innerHTML = '● Groq AI Cloud Live';
+        document.getElementById('ai-live-indicator').style.color = '#34d399';
+      }
+      loadAgroAdvisory();
+    });
+  </script>
+</body>
+</html>

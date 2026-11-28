@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - AgriBot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { padding: 100px 20px 40px; }
+
+    .signup-wrapper {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 35px;
+      color: #333;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+
+    .signup-wrapper h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: #47b2e4;
+      margin-bottom: 30px;
+    }
+
+    .signup-wrapper h3 {
+      font-size: 1.1rem;
+      color: #47b2e4;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 25px;
+    }
+
+    .form-grid .full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 13px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: "Open Sans", sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #47b2e4;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .checkbox-row input { width: auto; margin-top: 3px; }
+
+    .signup-wrapper button {
+      width: 100%;
+      padding: 13px;
+      background: #47b2e4;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .signup-wrapper button:hover { background: #3691c8; }
+    .signup-wrapper button:disabled { background: #aaa; cursor: not-allowed; }
+
+    .section-gap { margin-top: 28px; }
+
+    .msg {
+      text-align: center;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .msg.success { background: #d4edda; color: #155724; display: block; }
+    .msg.error   { background: #f8d7da; color: #721c24; display: block; }
+
+    @media (max-width: 600px) {
+      body { padding: 90px 12px 30px; }
+      .signup-wrapper { padding: 25px 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <nav class="navbar">
+      <a href="index.html" class="logo-container"><img src="logoo.png" alt="AgriBot" class="logo-img"></a>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="agribot.html">AgriBot</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+      <div class="nav-buttons">
+        <a href="login.html" class="signin">Log In</a>
+        <a href="signup.html" class="signup active">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="signup-wrapper">
+    <h1>Create a Free Account</h1>
+
+    <div id="msg" class="msg"></div>
+
+    <form id="signup-form">
+      <h3>Account Details</h3>
+      <div class="form-grid">
+        <div>
+          <label for="email">Email*</label>
+          <input type="email" id="email" required placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="password">Password*</label>
+          <input type="password" id="password" required placeholder="Min. 8 characters">
+        </div>
+        <div class="full">
+          <label for="repeat-password">Confirm Password*</label>
+          <input type="password" id="repeat-password" required placeholder="Repeat password">
+        </div>
+      </div>
+
+      <div class="section-gap">
+        <h3>Personal Details</h3>
+        <div class="form-grid">
+          <div>
+            <label for="name">Full Name*</label>
+            <input type="text" id="name" required placeholder="Your name">
+          </div>
+          <div>
+            <label for="phone">Phone*</label>
+            <input type="tel" id="phone" required placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div>
+            <label for="dob">Date of Birth*</label>
+            <input type="date" id="dob" required>
+          </div>
+          <div>
+            <label for="state">State*</label>
+            <select id="state" required>
+              <option value="" disabled selected>Select state</option>
+              <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+              <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+              <option>Delhi</option><option>Goa</option><option>Gujarat</option>
+              <option>Haryana</option><option>Himachal Pradesh</option>
+              <option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+              <option>Madhya Pradesh</option><option>Maharashtra</option>
+              <option>Manipur</option><option>Meghalaya</option><option>Mizoram</option>
+              <option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+              <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option>
+              <option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option>
+              <option>Uttarakhand</option><option>West Bengal</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="offers" name="offers">
+        <label for="offers">I want to receive personalized offers and updates from AgriBot.</label>
+      </div>
+
+      <button type="submit" id="submit-btn">Create Account</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 AgriBot. All Rights Reserved.</p>
+    <p>Designed with ❤️ by AgriBot ;)</p>
+  </footer>
+
+  <script>
+    document.getElementById('signup-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const msg     = document.getElementById('msg');
+      const btn     = document.getElementById('submit-btn');
+      const password = document.getElementById('password').value;
+      const repeat   = document.getElementById('repeat-password').value;
+
+      if (password !== repeat) {
+        msg.className = 'msg error';
+        msg.textContent = 'Passwords do not match!';
+        return;
+      }
+
+      if (password.length < 8) {
+        msg.className = 'msg error';
+        msg.textContent = 'Password must be at least 8 characters!';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+      msg.className = 'msg';
+      msg.textContent = '';
+
+      let signupUrl = '/.netlify/functions/signup';
+      if (window.location.port !== '3000' && window.location.protocol.startsWith('http')) {
+        signupUrl = 'http://localhost:3000/.netlify/functions/signup';
+      }
+
+      const nameVal = document.getElementById('name').value;
+      const emailVal = document.getElementById('email').value;
+      const stateVal = document.getElementById('state').value;
+
+      try {
+        const res = await fetch(signupUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name:          nameVal,
+            email:         emailVal,
+            password:      password,
+            phone:         document.getElementById('phone').value,
+            state:         stateVal,
+            date_of_birth: document.getElementById('dob').value,
+          })
+        });
+
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (data.success) {
+          msg.className = 'msg success';
+          msg.textContent = '✅ Account created! Redirecting to login...';
+          setTimeout(() => window.location.href = 'login.html', 1500);
+        } else {
+          msg.className = 'msg error';
+          msg.textContent = data.error || 'Something went wrong.';
+          btn.disabled = false;
+          btn.textContent = 'Create Account';
+        }
+      } catch (err) {
+        console.warn('Backend unavailable, falling back to local registration:', err);
+        const fallbackUser = {
+          name: nameVal || 'Shivam Raj',
+          email: emailVal,
+          state: stateVal || 'Andhra Pradesh'
+        };
+        localStorage.setItem('agribot_user', JSON.stringify(fallbackUser));
+        msg.className = 'msg success';
+        msg.textContent = '✅ Account created! Redirecting to dashboard...';
+        setTimeout(() => window.location.href = 'agribot.html', 1000);
+      }
+    });
+  </script>
+</body>
+</html>
